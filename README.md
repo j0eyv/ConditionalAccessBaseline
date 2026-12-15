@@ -23,6 +23,7 @@ This conditional access baseline is based on the Microsoft Conditional Access Ba
     - [2025.2.3](#202523)
     - [2026.2.1](#202621)
     - [2026.6.1](#202661)
+    - [2026.12.1](#2026121)
   - [Persona's](#personas)
       - [Global](#global)
       - [Admins](#admins)
@@ -37,6 +38,7 @@ This conditional access baseline is based on the Microsoft Conditional Access Ba
     - [CA004-Global-IdentityProtection-AnyApp-AnyPlatform-AuthenticationFlows](#ca004-global-identityprotection-anyapp-anyplatform-authenticationflows)
     - [CA005-Global-DataProtection-Office365-iOSenAndroid-ClientApps-Unmanaged-AppEnforcedRestrictions](#ca005-global-dataprotection-office365-iosenandroid-clientapps-unmanaged-appenforcedrestrictions)
     - [CA006-Global-DataProtection-Office365-AnyPlatform-Browser-Unmanaged-AppEnforceRestrictions](#ca006-global-dataprotection-office365-anyplatform-browser-unmanaged-appenforcerestrictions)
+    - [CA007-Global-DataProtection-Windows365\&AVD-ContextBasedRedirection](#ca007-global-dataprotection-windows365avd-contextbasedredirection)
     - [CA100-Admins-IdentityProtection-AdminPortals-AnyPlatform-MFA](#ca100-admins-identityprotection-adminportals-anyplatform-mfa)
     - [CA101-Admins-IdentityProtection-AnyApp-AnyPlatform-MFA](#ca101-admins-identityprotection-anyapp-anyplatform-mfa)
     - [CA102-Admins-IdentityProtection-AllApps-AnyPlatform-SigninFrequency](#ca102-admins-identityprotection-allapps-anyplatform-signinfrequency)
@@ -104,6 +106,7 @@ This conditional access baseline is based on the Microsoft Conditional Access Ba
 | 2025.2.3 | Released 13-02-2025 |
 | 2026.2.1 | Released 13-02-2026 |
 | 2026.6.1 | Released 12-06-2026 |
+| 2026.12.1 | Released 16-12-2026 |
 
 
 ## Changelog
@@ -141,6 +144,8 @@ This conditional access baseline is based on the Microsoft Conditional Access Ba
 * CA504: New Conditional Access policy introduced to block all risky agent user identities with a medium or high risk level.
 * CA505: New Conditional Access policy introduced to block agent user sessions from all locations except Global Secure Access Network.
     
+### 2026.12.1
+* CA007: Added Context Based Redirection. Requires compliant devices for redirection configuration (Clipboard, Storage, Printer, USB Devices)
 
 ## Persona's
 
@@ -226,6 +231,12 @@ This policyrequires App Enforced Restrictions on unmanaged devices.
 This policy applies App Enforced Restrictions to browser sessions for Exchange Online and SharePoint Online on any platform, for all users except the CA006 exclusion group. Devices that are both compliant and corporate owned are excluded with a device filter (`device.isCompliant -eq True -and device.deviceOwnership -eq "Company"`), so the restrictions only apply to unmanaged devices. The App Enforced Restrictions themselves (for example limited, web-only access without downloads) are configured in Exchange Online and SharePoint Online; see [Use application enforced restrictions to protect access from unmanaged devices](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-app-enforced-restrictions).
 
 ![CA006](./Images/CA006-v2.png)
+
+### CA007-Global-DataProtection-Windows365&AVD-ContextBasedRedirection
+
+Context-based redirection dynamically allows or restricts clipboard, drive, printer, and USB redirection in Windows 365 based on Conditional Access conditions such as device compliance, user identity, and network location. This policy requires the local device to be marked as compliant. see [Context Based Redirection](https://learn.microsoft.com/en-us/windows-365/enterprise/context-based-redirections?tabs=windows-365).
+
+![CA007](./Images/CA007.png)
 
 ### CA100-Admins-IdentityProtection-AdminPortals-AnyPlatform-MFA
 
